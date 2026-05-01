@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SlayMC - Edycja 1</title>
+
+  <style>
+    :root{
+      --bg:#05070a;
+      --primary:#00ffff;
+      --card:rgba(255,255,255,0.03);
+    }
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      scroll-behavior:smooth;
+      font-family:Arial,sans-serif;
+    }
+
+    body{
+      background:var(--bg);
+      color:white;
+      overflow-x:hidden;
+      transition:0.4s;
+    }
+
+    body::before{
+      content:"";
+      position:fixed;
+      inset:0;
+      background:
+        radial-gradient(circle at top, color-mix(in srgb, var(--primary) 25%, transparent), transparent 60%),
+        radial-gradient(circle at bottom, rgba(0,0,0,0.4), transparent 60%);
+      z-index:-1;
+    }
+
+    header{
+      padding:80px 20px;
+      text-align:center;
+      background:linear-gradient(90deg,var(--primary),#000000);
+      color:black;
+      font-weight:bold;
+      letter-spacing:2px;
+    }
+
+    nav{
+      display:flex;
+      justify-content:center;
+      gap:12px;
+      background:#0a0f14;
+      padding:15px;
+      position:sticky;
+      top:0;
+      border-bottom:1px solid #00ffff33;
+      flex-wrap:wrap;
+    }
+
+    nav a{
+      color:var(--primary);
+      text-decoration:none;
+      padding:10px 14px;
+      border:1px solid #00ffff55;
+      border-radius:10px;
+    }
+
+    section{
+      max-width:1100px;
+      margin:auto;
+      padding:80px 20px;
+      display:flex;
+      align-items:center;
+      gap:40px;
+    }
+
+    .card{
+      flex:1;
+      background:var(--card);
+      border:1px solid #00ffff22;
+      padding:30px;
+      border-radius:15px;
+      backdrop-filter:blur(8px);
+    }
+
+    .title3d{
+      font-size:28px;
+      color:var(--primary);
+      text-shadow:2px 2px 0 #000, 6px 6px 15px rgba(0,0,0,0.4);
+      margin-bottom:15px;
+    }
+
+    .left{flex-direction:row;}
+    .right{flex-direction:row-reverse;}
+
+    footer{
+      text-align:center;
+      padding:30px;
+      color:#aaa;
+    }
+
+    /* CHAT */
+    .chat-toggle{
+      position:fixed;
+      right:20px;
+      bottom:20px;
+      background:var(--primary);
+      border:none;
+      padding:12px;
+      border-radius:50%;
+      cursor:pointer;
+    }
+
+    .chat{
+      position:fixed;
+      right:20px;
+      bottom:80px;
+      width:320px;
+      background:#111;
+      border:1px solid #00ffff33;
+      border-radius:12px;
+      padding:10px;
+      display:none;
+      flex-direction:column;
+      gap:10px;
+    }
+
+    .option{
+      background:#0a0a0a;
+      border:1px solid var(--primary);
+      color:var(--primary);
+      padding:10px;
+      border-radius:20px;
+      cursor:pointer;
+      text-align:center;
+    }
+
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>SlayMC - Edycja 1</h1>
+</header>
+
+<nav>
+  <a href="#info">Co to jest</a>
+  <a href="#roleplay">Na czym polega</a>
+  <a href="#discord">Discord</a>
+</nav>
+
+<!-- 1 -->
+<section id="info" class="right">
+  <div class="card">
+    <div class="title3d">Co to jest SlayMC?</div>
+    <p>
+      SlayMC to serwer Minecraft inspirowany klimatem QSMP, jednak nie jest jego kopią ani nie posiada modów 1:1. Serwer działa przez aplikację Modrinth, a nie poprzez tradycyjne IP.
+      <br><br>
+      Aby dołączyć, wymagane jest posiadanie oryginalnej (Premium) wersji Minecrafta. Gracz musi dołączyć na Discord i zapoznać się z regulaminem.
+      <br><br>
+      Wstęp możliwy po wygraniu rekrutacji.
+    </p>
+  </div>
+</section>
+
+<!-- 2 -->
+<section id="roleplay" class="left">
+  <div class="card">
+    <div class="title3d">Na czym polega SlayMC?</div>
+    <p>
+      SlayMC to serwer roleplay, gdzie gracze mogą tworzyć państwa, rozwijać je i budować ekonomię opartą na walucie serwerowej.
+      <br><br>
+      Możesz tworzyć państwa, dołączać do innych i rozwijać RP.
+      <br><br>
+      Tereny są przydzielane przez właściciela po zgłoszeniu obszaru A–B, który jest mapowany i publikowany.
+    </p>
+  </div>
+</section>
+
+<!-- 3 -->
+<section id="discord" class="right">
+  <div class="card">
+    <div class="title3d">Discord</div>
+    <p>
+      SlayMC posiada własny Discord, na który każdy gracz musi dołączyć przed grą.
+      <br><br>
+      Obowiązuje regulamin Discorda i serwera SlayMC. Wszystkie zasady trzeba przeczytać od A do Z.
+      <br><br>
+      Rekrutacja odbywa się co tydzień lub dwa.
+      <br><br>
+      🔗 <a href="https://discord.gg/8pqjM3PK" target="_blank">Dołącz na Discord</a>
+    </p>
+  </div>
+</section>
+
+<footer>© 2026 SlayMC</footer>
+
+<!-- CHAT -->
+<button class="chat-toggle" onclick="toggleChat()">💬</button>
+
+<div class="chat" id="chat">
+  <div class="option" onclick="pick(1)">📩 Co to jest SlayMC?</div>
+  <div class="option" onclick="pick(2)">ℹ Jak dołączyć?</div>
+  <div class="option" onclick="pick(3)">❌ Nic</div>
+</div>
+
+<script>
+
+function toggleChat(){
+  const c=document.getElementById('chat');
+  c.style.display=c.style.display==='flex'?'none':'flex';
+}
+
+/* 🔥 CHAT LOGIKA */
+function pick(x){
+
+  if(x===1){
+    alert(
+`Witaj!
+SlayMC to serwer Minecraft inspirowany klimatem QSMP, jednak nie jest jego kopią ani nie posiada modów 1:1. Serwer działa przez aplikację Modrinth, a nie poprzez tradycyjne IP.
+
+Aby dołączyć, wymagane jest posiadanie oryginalnej (Premium) wersji Minecrafta. Gracz musi dołączyć na Discord i zapoznać się z regulaminem.
+
+Wstęp możliwy po wygraniu rekrutacji.`
+    );
+  }
+
+  if(x===2){
+    alert(
+`Aby dołączyć do SlayMC, musisz najpierw posiadać oryginalne Minecraft (Premium). Następnie dołącz na serwer Discord, gdzie znajdziesz wszystkie zasady i regulaminy, które trzeba dokładnie przeczytać i zaakceptować.
+
+Kolejnym krokiem jest udział w konkursie rekrutacyjnym, który odbywa się co tydzień lub co dwa tygodnie. Wygrana w nim daje dostęp do serwera.
+
+Po spełnieniu tych warunków otrzymasz możliwość wejścia na SlayMC i rozpoczęcia gry roleplay.`
+    );
+  }
+
+  if(x===3){
+    alert("No cóż, może innym razem 🙂");
+  }
+
+  document.getElementById("chat").style.display="none";
+}
+
+</script>
+
+</body>
+</html>
